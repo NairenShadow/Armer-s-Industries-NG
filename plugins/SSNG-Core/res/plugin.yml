@@ -8,6 +8,12 @@ commands:
   ssng:
     description: Etat du pack ShadowState-NG
     usage: /ssng
+  radio:
+    description: "Allume ou coupe la web radio du serveur (admins : url, volume, auto, nom)"
+    usage: /radio [stop|info|url <flux mp3>|volume <0-100>|auto on|off|nom <nom>]
+  page:
+    description: "Ouvre une page web chez un joueur, dans le jeu ou dans son navigateur (admins)"
+    usage: /page <adresse> [joueur] [-externe]
 permissions:
   ssng.admin:
     description: Administration de tout le pack

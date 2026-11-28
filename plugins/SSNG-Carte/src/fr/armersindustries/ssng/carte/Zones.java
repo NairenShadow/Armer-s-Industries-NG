@@ -286,6 +286,12 @@ public class Zones implements Listener, CommandExecutor {
         if (admin(p)) {
             return true;
         }
+        // permission "build" du pays (ecran Parametres > Permissions) : s'ajoute aux autres regles
+        Zone pays = zoneA(l);
+        InterfacePays ip = plugin.interfacePays();
+        if (pays != null && ip != null && ip.estPays(pays) && ip.autorise(pays, p, "build")) {
+            return true;
+        }
         List<String> acces = accesChunks.get(cleChunk(l.getWorld().getName(), l.getBlockX() >> 4, l.getBlockZ() >> 4));
         if (acces != null) {
             for (String a : acces) {

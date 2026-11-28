@@ -11,6 +11,9 @@ commands:
     description: Iles (interface NationsGlory) - /i marche aussi
     usage: /ile [i|home|tp <numero>|spawn|aide]
     aliases: [iles]
+  schematique:
+    description: Verifier, voir en apercu puis coller un schematic (gros collages quand le serveur est vide)
+    usage: /schematique liste | verifier <nom> | apercu <nom> | coller [-a] [-t] | annuler | file
 permissions:
   ssng.iles.creer:
     description: Creer une ile

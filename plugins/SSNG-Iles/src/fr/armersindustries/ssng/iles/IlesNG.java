@@ -46,6 +46,9 @@ public class IlesNG extends JavaPlugin implements Listener {
         protection = new ProtectionIles(this, iles, paquets);
         Bukkit.getPluginManager().registerEvents(protection, this);
         Bukkit.getPluginManager().registerEvents(this, this);
+        collages = new Collages(this, iles);
+        getCommand("schematique").setExecutor(collages);
+        Bukkit.getPluginManager().registerEvents(collages, this);
         // apres SSNG-Core (reseau NG pret un tick apres le demarrage)
         Bukkit.getScheduler().runTaskLater(this, new Runnable() {
             public void run() {
@@ -61,6 +64,15 @@ public class IlesNG extends JavaPlugin implements Listener {
                 });
             }
         }, 2L);
+    }
+
+    private Collages collages;
+
+    @Override
+    public void onDisable() {
+        if (collages != null) {
+            collages.arreter();
+        }
     }
 
     private void creerMonde() {

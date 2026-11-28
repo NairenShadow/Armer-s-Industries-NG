@@ -21,12 +21,14 @@ public class Carte extends JavaPlugin {
 
     private Zones zones;
     private CarteNG carte;
+    private InterfacePays interfacePays;
     private final Grades grades = new Grades();
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
         zones = new Zones(this);
+        interfacePays = new InterfacePays(this, SSNG.reseau());
         Bukkit.getPluginManager().registerEvents(zones, this);
         getCommand("zone").setExecutor(zones);
         CommandesF f = new CommandesF(this);
@@ -50,6 +52,11 @@ public class Carte extends JavaPlugin {
 
     public Zones zones() {
         return zones;
+    }
+
+    /** Ecrans Pays de NationsGlory (interface, parametres, permissions, membres, liste des pays). */
+    public InterfacePays interfacePays() {
+        return interfacePays;
     }
 
     public CarteNG carte() {

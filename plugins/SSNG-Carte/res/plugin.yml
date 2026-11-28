@@ -11,4 +11,4 @@ commands:
     usage: /zone <liste|info|carte|creer|claim|unclaim|flags|flag|spawn|tp|reapparition>
   f:
     description: Commandes de territoire facon NationsGlory
-    usage: /f <claim|unclaim|map|info|flags|liste>
+    usage: /f <f [pays]|liste [chat]|claim|unclaim|map|info|flags|pays <zone> ...>
