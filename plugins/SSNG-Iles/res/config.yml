@@ -6,3 +6,9 @@ iles:
   taille-max: 500          # l'interface propose 25, 50, 100, 250, 500
   chunks-par-tick: 6       # vitesse de preparation du terrain
   toutes-publiques: false  # true = toutes les iles ouvertes a la visite
+schematiques:
+  # Au-dela de ce nombre de blocs (air non compte), le collage attend que plus
+  # personne ne soit connecte, ou le prochain demarrage (/schematique lancer pour forcer).
+  seuil-gros: 500000
+  # Blocs poses par tick (20 ticks par seconde). Baisser si le serveur rame pendant un collage.
+  blocs-par-tick: 4000

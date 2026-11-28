@@ -187,12 +187,35 @@ public class CommandesF implements Listener, org.bukkit.command.CommandExecutor 
             info(p, a.length > 1 ? zones().zone(a[1]) : null, a.length > 1);
             return;
         }
+        if ((sous.equals("liste") || sous.equals("list") || sous.equals("l")) && !(a.length > 1 && a[1].equalsIgnoreCase("chat"))) {
+            String err = plugin.interfacePays().ouvrirListe(p);
+            if (err == null) {
+                return;
+            }
+        }
         if (sous.equals("liste") || sous.equals("list") || sous.equals("l")) {
             SSNG.msg(p, "&6Zones &7(" + zones().toutes().size() + ") :");
             for (Zone z : zones().toutes()) {
                 SSNG.msg(p, "&7- " + z.couleur + z.nom + " &8(" + z.id + ", " + zones().nbChunks(z) + " chunks"
                         + (z.flag("pvp") ? ", &cPvP&8" : "") + (z.spawn() != null ? ", home" : "") + ")");
             }
+            return;
+        }
+        if (sous.equals("f") || sous.equals("ouvrir") || sous.equals("pays") && a.length < 3) {
+            InterfacePays ip = plugin.interfacePays();
+            Zone z = a.length > 1 ? ip.trouver(join(a, 1)) : ip.paysPourOuvrir(p);
+            if (z == null) {
+                SSNG.msg(p, a.length > 1 ? "&cPays introuvable : " + join(a, 1) : "&cTu n'es dans aucun pays. &7/f f <pays> &7ou &f/f liste");
+                return;
+            }
+            String err = ip.ouvrir(p, z);
+            if (err != null) {
+                SSNG.msg(p, "&c" + err);
+            }
+            return;
+        }
+        if (sous.equals("pays") && admin(p)) {
+            plugin.interfacePays().commandeAdmin(p, a);
             return;
         }
         if ((sous.equals("home") || sous.equals("tp")) && !admin(p) && a.length > 1) {
@@ -205,7 +228,7 @@ public class CommandesF implements Listener, org.bukkit.command.CommandExecutor 
             return;
         }
         if (!admin(p)) {
-            SSNG.msg(p, "&6/f map &7: carte des zones | &6/f info &7: zone ici | &6/f liste &7: toutes les zones");
+            SSNG.msg(p, "&6/f f [pays] &7: interface du pays | &6/f liste &7: liste des pays | &6/f map &7: carte | &6/f info &7: zone ici");
             return;
         }
         // ---- admins
@@ -501,6 +524,7 @@ public class CommandesF implements Listener, org.bukkit.command.CommandExecutor 
         Zone z = maZone(p, false);
         SSNG.msg(p, "&7Tu geres : " + (z == null ? "&caucune zone" : z.couleur + z.nom));
         SSNG.msg(p, "&6/f creer <nom> &7| &6/f choisir <zone> &7| &6/f liste &7| &6/f map &7| &6/f info");
+        SSNG.msg(p, "&6/f f [pays] &7: interface Pays NG | &6/f pays <zone> chef|ajouter|retirer <joueur> &7| &6/f pays <zone> prive|ouvert <on|off>");
         SSNG.msg(p, "&6/f claim [rayon] &7| &6/f claim auto &7| &6/f unclaim [rayon|all|auto]");
         SSNG.msg(p, "&6/f flags &7(interface) | &6/f flag <regle> <on|off> &7| &6/f vision");
         SSNG.msg(p, "&6/f acces <tous|grade|aucun|reset> [rayon] &7| &6/f acces joueur <pseudo>");

@@ -455,6 +455,9 @@ public class ProtectionIles implements Listener {
     public void commande(PlayerCommandPreprocessEvent e) {
         String m = e.getMessage().toLowerCase();
         Player p = e.getPlayer();
+        if (m.startsWith("/schematique")) {
+            return; // /schematique (Collages) fait ses propres verifications (ile, droit WorldEdit)
+        }
         if (m.startsWith("//") || m.startsWith("/schem") || m.startsWith("/br") || m.startsWith("/brush") || m.startsWith("/sphere")
                 || m.startsWith("/cyl") || m.startsWith("/pyramid") || m.startsWith("/forest") || m.startsWith("/snow")
                 || m.startsWith("/thaw") || m.startsWith("/drain") || m.startsWith("/fixwater") || m.startsWith("/fixlava")

@@ -13,12 +13,12 @@ Un projet **Armer's Industries** (Armerdu59), partie *Serveur Minecraft* du **Pr
 
 | Plugin | À quoi il sert | Obligatoire ? |
 |---|---|---|
-| **SSNG-Core** | Boîte à outils commune : réseau du mod NationsGUI, marqueurs, zones et colis NG, kits au format NG. | Oui (les autres en ont besoin) |
+| **SSNG-Core** | Boîte à outils commune : réseau du mod NationsGUI, marqueurs, zones et colis NG, kits au format NG. **Web radio** (`/radio`, flux MP3) et **pages web dans le jeu** (`/page`). | Oui (les autres en ont besoin) |
 | **SSNG-Ponts** (+ les `SSNG-Pont-*.jar`) | Remplace les plugins privés (NationsGUI, NationsUtils, NationsBattle, ServerBridge…) que les mods appellent. Sans eux : machines, missiles, armes, marché… ne marchent pas. | Fortement conseillé |
 | **SSNG-Ressources** | Gisements de **pétrole** et de **gaz** par continent ou région (`/gisement`). Sans réglage : gisement normal partout. | Non |
-| **SSNG-Carte** | Zones / territoires (comme les pays NG) affichés sur la **carte NG**, gestion des chunks depuis la carte, règles par zone, commandes `/f`. | Non (requis par SSNG-Machines) |
-| **SSNG-Assaut** | L'**assaut** NG : HUD et écran de résultat du mod, 6 phases, zone de capture 10×10 au hasard, **colis** NG, marqueurs. Arène réglée en jeu. **Nations d'évènement** et assaut grandeur nature. | Non |
-| **SSNG-Iles** | Les **îles** NG (interface Îles du mod : création, visite, membres, permissions, sauvegardes) dans un monde dédié. | Non |
+| **SSNG-Carte** | Zones / territoires (comme les pays NG) affichés sur la **carte NG**, gestion des chunks depuis la carte, règles par zone, commandes `/f`. **Écrans Pays du mod NG** réutilisés (`/f f`, paramètres, permissions, membres, liste des pays `/f liste`), pays privés ou publics. | Non (requis par SSNG-Machines) |
+| **SSNG-Assaut** | L'**assaut** NG : HUD et écran de résultat du mod, 6 phases, zone de capture 10×10 au hasard (contestée si les deux camps y sont), **colis** NG, marqueurs. Arène réglée en jeu. **Nations d'évènement** et assaut grandeur nature. | Non |
+| **SSNG-Iles** | Les **îles** NG (interface Îles du mod : création, visite, membres, permissions, sauvegardes) dans un monde dédié. **`/schematique`** : vérifier un schematic (blocs suspects comme la TNT), aperçu, collage, annulation, gros collages quand le serveur est vide. | Non |
 | **SSNG-Machines** | Pétrolier, extracteur de gaz, réservoirs, silos, **ateliers** (recettes), **entreprises** et marchés, `/recharge`, vitrine des machines. | Non |
 
 ## Monter un serveur NG de zéro
@@ -44,7 +44,11 @@ Ne mets **pas** d'autres plugins qui portent les mêmes noms que les ponts (Nati
 | `/assaut rejoindre` · `quitter` · `info` | joueurs | assaut automatique dès qu'il y a assez d'inscrits |
 | `/assautadmin monde` · `champ pos1/pos2` · `attaquants ajouter` · `kit attaquants` · `regle` | admin | régler l'arène d'assaut en jeu |
 | `/nation creer <id> <chef>` · `territoire <id> pos1/pos2` · `assaut <attaquant> <défenseur>` | haut staff | assauts entre nations, avec mur invisible |
+| `/f f [pays]` · `/f liste` · `/f pays <zone> chef\|ajouter\|retirer <joueur>` · `prive\|ouvert on\|off` | joueurs / admin | écrans Pays NG, liste des pays, membres et visibilité |
 | `/i` (ou `/ile`) | joueurs | interface des îles |
+| `/schematique liste` · `verifier <nom>` · `apercu <nom>` · `coller [-a] [-t]` · `annuler` · `file` | joueurs (sur leur île) / admin | vérifier, voir puis coller un schematic |
+| `/radio` · `/radio url <flux mp3>` · `volume` · `auto on\|off` | joueurs / admin | web radio du serveur (les liens YouTube ne sont pas des flux audio) |
+| `/page <adresse> [joueur] [-externe]` | admin | ouvrir une page web chez un joueur |
 | `/machines vitrine` · `/atelier` · `/entreprise` · `/recharge` | admin / testeurs | machines, recettes, entreprises |
 
 ## Permissions

@@ -29,6 +29,7 @@ public class SSNG extends JavaPlugin {
 
     private static SSNG instance;
     private ReseauNG reseau;
+    private Diffusion diffusion;
 
     @Override
     public void onEnable() {
@@ -40,7 +41,23 @@ public class SSNG extends JavaPlugin {
                 reseau.demarrer(null);
             }
         });
+        diffusion = new Diffusion(this, reseau);
+        getCommand("radio").setExecutor(diffusion);
+        getCommand("page").setExecutor(diffusion);
+        Bukkit.getPluginManager().registerEvents(diffusion, this);
         getLogger().info("SSNG-Core actif (pack ShadowState-NG par Armer's Industries).");
+    }
+
+    @Override
+    public void onDisable() {
+        if (diffusion != null) {
+            diffusion.arreter();
+        }
+    }
+
+    /** Shadow Radio et pages web dans le jeu (/radio, /page). */
+    public static Diffusion diffusion() {
+        return instance.diffusion;
     }
 
     public static SSNG get() {

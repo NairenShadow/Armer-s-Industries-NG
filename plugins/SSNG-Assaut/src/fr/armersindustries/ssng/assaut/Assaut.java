@@ -321,18 +321,20 @@ public class Assaut implements Listener, CommandExecutor {
                     }
                 }
             }
-            int nouveau = att > def ? 14 : def > att ? 11 : 0;
-            // 1 point toutes les 5 secondes passees a tenir la zone
-            if (att > def && ++tenueAtt % intervalleZone() == 0) {
+            // une equipe seule dans la zone marque ; si les deux camps y sont, la zone est contestee : personne ne marque
+            int nouveau = att > 0 && def == 0 ? 14 : def > 0 && att == 0 ? 11 : att > 0 && def > 0 ? 1 : 0;
+            if (nouveau == 14 && ++tenueAtt % intervalleZone() == 0) {
                 ptsZoneAtt += pointsZone();
-            } else if (def > att && ++tenueDef % intervalleZone() == 0) {
+            } else if (nouveau == 11 && ++tenueDef % intervalleZone() == 0) {
                 ptsZoneDef += pointsZone();
             }
             if (nouveau != controle) {
                 controle = nouveau;
-                if (nouveau != 0) {
+                if (nouveau == 14 || nouveau == 11) {
                     diffuser("[*banner id=\"" + (nouveau == 14 ? "attacker" : "defender") + "\"] &7Les "
                             + (nouveau == 14 ? "&c" + nomEquipe(true) : "&9" + nomEquipe(false)) + " &7tiennent la zone !");
+                } else if (nouveau == 1) {
+                    diffuser("[*banner id=\"assault\"] &6Zone contestee &7: les deux camps sont dedans, personne ne marque.");
                 }
             }
         }
